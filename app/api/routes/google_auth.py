@@ -5,6 +5,7 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.auth.jwt import create_access_token
+from app.auth.redirects import frontend_callback_url
 from app.config.settings import settings
 from app.db.session import get_database
 from app.models.user import User
@@ -83,9 +84,4 @@ async def auth_google_callback(
         expires_delta=settings.access_token_expire_minutes,
     )
 
-    frontend_url = request.query_params.get(
-        "redirect_to", settings.frontend_url
-    )
-    return RedirectResponse(
-        url=f"{frontend_url}/auth/callback?token={access_token}"
-    )
+    return RedirectResponse(url=frontend_callback_url(settings.frontend_url, access_token))

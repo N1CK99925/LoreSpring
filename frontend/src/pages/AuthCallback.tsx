@@ -6,7 +6,12 @@ export default function AuthCallback() {
   const navigate = useNavigate()
 
   useEffect(() => {
-    const token = searchParams.get('token')
+    // The API puts the token in the fragment (#token=...) so it never reaches a server log or Referer header.
+    // The query form is still read so a backend that has not been redeployed yet keeps working.
+    const token = new URLSearchParams(window.location.hash.slice(1)).get('token') ?? searchParams.get('token')
+    if (window.location.hash || searchParams.has('token')) {
+      window.history.replaceState(null, '', window.location.pathname)
+    }
     if (token) {
       localStorage.setItem('access_token', token)
       navigate('/dashboard')
