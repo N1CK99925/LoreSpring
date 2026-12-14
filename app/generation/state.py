@@ -2,7 +2,7 @@ from app.domain.lore import LoreResult
 from app.domain.continuity import ContinuityResult
 from app.domain.revision import RevisionResult
 from app.domain.summarizer import SummarizerResult
-from typing import Any, TypedDict, List, Dict
+from typing import Any, TypedDict
 
 
 class NarrativeState(TypedDict, total=False):
@@ -10,7 +10,7 @@ class NarrativeState(TypedDict, total=False):
     project_id: str
     chapter_number: int
     user_direction: str
-    metadata: Dict[str, str]
+    metadata: dict[str, str]
 
     lore_context: str
     previous_chapter_summary: SummarizerResult
@@ -20,10 +20,10 @@ class NarrativeState(TypedDict, total=False):
     revision_count: int
     max_revisions: int
     should_revise: bool
-    revision_plan: Dict[str, Any]
+    revision_plan: dict[str, Any]
 
     continuity_issues: ContinuityResult
-    continuity_feedback: List[Dict[str, str]]
+    continuity_feedback: list[dict[str, str]]
 
     revision_result: RevisionResult
 
