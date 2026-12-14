@@ -14,5 +14,10 @@ async def human_review_node(state: NarrativeState):
     )
 
     revised_text = review_result.get("revised_chapter_text") or state["final_chapter"]
+    approved = bool(review_result.get("approved"))
 
-    return {"revised_chapter_text": revised_text, "final_chapter": revised_text}
+    return {
+        "revised_chapter_text": revised_text,
+        "final_chapter": revised_text,
+        "human_approved": approved,
+    }

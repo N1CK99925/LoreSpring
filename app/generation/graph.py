@@ -37,6 +37,12 @@ def route_after_continuity(state):
     return "reviewer"
 
 
+def route_after_human_review(state):
+    if state.get("human_approved"):
+        return "lorekeeper"
+    return END
+
+
 # TODO: bring summarizer to to after human
 
 
@@ -53,6 +59,6 @@ def build_graph(checkpointer=None):
     workflow.add_conditional_edges("continuity", route_after_continuity)
     workflow.add_conditional_edges("reviewer", route_after_review)
     workflow.add_edge("summarizer", "human_review")
-    workflow.add_edge("human_review", "lorekeeper")
+    workflow.add_conditional_edges("human_review", route_after_human_review)
     workflow.add_edge("lorekeeper", END)
     return workflow.compile(checkpointer=checkpointer)
