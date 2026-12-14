@@ -146,7 +146,7 @@ function VerdictPanel({ loading, disabled, feedback, getScoreWidth, onApprove, o
         Does this draft earn its place?
       </h3>
       <p className="mt-2 text-xs leading-relaxed text-text-secondary">
-        Approve to seal the chapter, or reject to send it back through the writing pipeline.
+        Approve to seal the chapter and add it to the story's lore, or reject to discard this draft.
       </p>
 
       <div className="mt-7 flex flex-col gap-3">

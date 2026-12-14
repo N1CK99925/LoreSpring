@@ -1,6 +1,9 @@
 import os
 import pytest
 
+# tests must never send traces to LangSmith; set before the app (and LightRAG's load_dotenv) is imported
+os.environ["LANGSMITH_TRACING"] = "false"
+
 # asgitransport directly connects HTTPX to the app and async client gives get and post type shit
 from httpx import ASGITransport, AsyncClient
 

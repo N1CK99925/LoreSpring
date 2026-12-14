@@ -56,9 +56,15 @@ def build_graph(checkpointer=None):
     workflow.add_node("human_review", human_review_node)
     workflow.set_entry_point("writer")
     workflow.add_edge("writer", "continuity")
-    workflow.add_conditional_edges("continuity", route_after_continuity)
-    workflow.add_conditional_edges("reviewer", route_after_review)
+    workflow.add_conditional_edges(
+        "continuity", route_after_continuity, ["writer", "reviewer"]
+    )
+    workflow.add_conditional_edges(
+        "reviewer", route_after_review, ["writer", "summarizer"]
+    )
     workflow.add_edge("summarizer", "human_review")
-    workflow.add_conditional_edges("human_review", route_after_human_review)
+    workflow.add_conditional_edges(
+        "human_review", route_after_human_review, ["lorekeeper", END]
+    )
     workflow.add_edge("lorekeeper", END)
     return workflow.compile(checkpointer=checkpointer)
