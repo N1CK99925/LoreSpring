@@ -15,7 +15,9 @@ export default function AuthCallback() {
     if (token) {
       localStorage.setItem('access_token', token)
       navigate('/dashboard')
-    } else {
+    } else if (!localStorage.getItem('access_token')) {
+      // StrictMode runs this effect twice in development: the second run finds no token in the URL
+      // because the first one already saved it and cleared the hash. Only go to /login if none was saved.
       navigate('/login')
     }
   }, [searchParams, navigate])
