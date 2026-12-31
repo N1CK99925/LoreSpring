@@ -6,11 +6,18 @@ export default function AuthCallback() {
   const navigate = useNavigate()
 
   useEffect(() => {
-    const token = searchParams.get('token')
+    // The API puts the token in the fragment (#token=...) so it never reaches a server log or Referer header.
+    // The query form is still read so a backend that has not been redeployed yet keeps working.
+    const token = new URLSearchParams(window.location.hash.slice(1)).get('token') ?? searchParams.get('token')
+    if (window.location.hash || searchParams.has('token')) {
+      window.history.replaceState(null, '', window.location.pathname)
+    }
     if (token) {
       localStorage.setItem('access_token', token)
       navigate('/dashboard')
-    } else {
+    } else if (!localStorage.getItem('access_token')) {
+      // StrictMode runs this effect twice in development: the second run finds no token in the URL
+      // because the first one already saved it and cleared the hash. Only go to /login if none was saved.
       navigate('/login')
     }
   }, [searchParams, navigate])
